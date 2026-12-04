@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a1a1a">
+<title>元宇宙，这一次可能是真的</title>
+<meta name="description" content="Pico Space Pro 与华为 Remy 同时出现：AI 正在让 3D 内容的生产成本崩塌。元宇宙不是错了，只是早了——但第一波爆发会先发生在手机屏幕上，而不是头显里。">
+<meta property="og:title" content="元宇宙，这一次可能是真的">
+<meta property="og:description" content="AI 补上了 3D 的供给端，终端还差一步。空间，会成为文字、图片、视频之后的下一种大众媒介。">
+<meta property="og:type" content="article">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --body: #333333;
+    --paper: #fafaf7;
+    --accent: #c1272d;
+    --accent2: #1d3557;
+    --dim: #666666;
+    --code-bg: #1a1a2e;
+    --code-green: #00ff88;
+    --card-bg: #f0ede6;
+    --border: #d8d4cc;
+    --gold: #b8860b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--paper);
+    color: var(--body);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+  }
+
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .particle:nth-child(1) { left: 15%; top: 30%; animation-delay: 0s; }
+  .particle:nth-child(2) { left: 75%; top: 20%; animation-delay: 1s; }
+  .particle:nth-child(3) { left: 45%; top: 70%; animation-delay: 2s; }
+  .particle:nth-child(4) { left: 85%; top: 55%; animation-delay: 3s; }
+  .particle:nth-child(5) { left: 25%; top: 80%; animation-delay: 4s; }
+  .particle:nth-child(6) { left: 60%; top: 40%; animation-delay: 0.5s; }
+  .particle:nth-child(7) { left: 35%; top: 15%; animation-delay: 2.5s; }
+  .particle:nth-child(8) { left: 90%; top: 75%; animation-delay: 1.5s; }
+
+  @keyframes float {
+    0%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+    20% { opacity: 0.8; }
+    50% { opacity: 0.4; transform: translateY(-40px) scale(1.5); }
+    80% { opacity: 0.6; }
+  }
+
+  @keyframes gridShift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(60px, 60px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #e8a838;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-title .highlight {
+    background: linear-gradient(135deg, #e8a838, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.2em;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    margin: 0.5rem auto 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+  }
+
+  /* ===== MAIN ===== */
+  .article {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  .section {
+    margin-bottom: 5rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    line-height: 1.4;
+    margin-bottom: 2rem;
+    color: var(--ink);
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin-top: 1rem;
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--body);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  strong, b {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  em {
+    font-style: normal;
+    background: linear-gradient(transparent 60%, rgba(184,134,11,0.25) 60%);
+    padding: 0 2px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ===== QUOTE ===== */
+  .quote-block {
+    position: relative;
+    margin: 3rem 0;
+    padding: 2.5rem 2rem 2.5rem 3rem;
+    background: var(--card-bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .quote-block p {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.9;
+  }
+
+  .quote-block .src {
+    display: block;
+    margin-top: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--dim);
+    letter-spacing: 0.05em;
+  }
+
+  .quote-block .quote-mark {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.8rem;
+    font-size: 3rem;
+    color: var(--accent);
+    opacity: 0.3;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  /* ===== TERMINAL ===== */
+  .terminal {
+    background: var(--code-bg);
+    border-radius: 12px;
+    margin: 2.5rem 0;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .terminal-dot.r { background: #ff5f56; }
+  .terminal-dot.y { background: #ffbd2e; }
+  .terminal-dot.g { background: #27c93f; }
+
+  .terminal-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.4);
+    margin-left: auto;
+  }
+
+  .terminal-body {
+    padding: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: #ffffff;
+  }
+
+  .terminal-body .prompt-symbol { color: var(--code-green); }
+  .terminal-body .prompt-text { color: rgba(255,255,255,0.9); }
+
+  .terminal-body .output {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .terminal-body .pick {
+    color: #e8a838;
+    font-size: 0.78rem;
+    margin-top: 0.5rem;
+  }
+
+  .typing-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: var(--code-green);
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ===== BIG STATEMENT ===== */
+  .big-statement {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    margin: 3rem 0;
+    background: var(--ink);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .big-statement::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(232,168,56,0.08), transparent 70%);
+  }
+
+  .big-statement .mono {
+    position: relative;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(1.1rem, 3vw, 1.8rem);
+    color: var(--code-green);
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 30px rgba(0,255,136,0.3);
+  }
+
+  .big-statement .serif {
+    position: relative;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    line-height: 1.6;
+    color: #ffffff;
+  }
+
+  .big-statement .serif .gold { color: #e8a838; }
+
+  /* ===== INFO CARD ===== */
+  .info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin: 2.5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent2));
+  }
+
+  .info-card-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+
+  .info-card p { color: var(--body); }
+
+  .info-card .move {
+    margin-bottom: 1.4rem;
+  }
+  .info-card .move:last-child { margin-bottom: 0; }
+  .info-card .move .n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .info-card .move .t {
+    font-size: 0.97rem;
+    line-height: 1.85;
+    color: var(--body);
+    margin: 0;
+  }
+  .info-card .move .t b { color: var(--ink); }
+
+  /* ===== TRIAD (3 cards) ===== */
+  .triad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2.5rem 0 1.2rem;
+  }
+
+  .triad-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.8rem 1.4rem;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .triad-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  }
+
+  .triad-card .ic {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(193,39,45,0.12), rgba(184,134,11,0.18));
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .triad-card .h {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .triad-card .d {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--dim);
+  }
+
+  .triad-skeleton {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--ink);
+    background: rgba(184,134,11,0.1);
+    border: 1px dashed var(--gold);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin: 0 0 2.5rem;
+    letter-spacing: 0.02em;
+  }
+  .triad-skeleton b { color: var(--accent); }
+
+  /* ===== DYAD (two faces) ===== */
+  .dyad {
+    margin: 3rem 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .dyad-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dyad-head .hcell {
+    padding: 0.9rem 1.4rem;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .dyad-head .hcell.flat { color: var(--dim); background: rgba(0,0,0,0.03); }
+  .dyad-head .hcell.torn { color: #fff; background: var(--accent); }
+
+  .dyad-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dyad-row:not(:last-child) { border-bottom: 1px solid var(--border); }
+
+  .dyad-cell {
+    padding: 1.1rem 1.4rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .dyad-cell.flat {
+    color: var(--dim);
+    background: rgba(0,0,0,0.02);
+  }
+
+  .dyad-cell.torn {
+    color: var(--ink);
+    font-weight: 500;
+    background: linear-gradient(135deg, rgba(193,39,45,0.06), rgba(184,134,11,0.08));
+    border-left: 2px solid var(--accent);
+  }
+
+  /* ===== PYRAMID ===== */
+  .pyramid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 2.5rem 0;
+  }
+
+  .pyramid-level {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.85rem 1rem;
+    border-radius: 6px;
+    transition: transform 0.3s;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .pyramid-level:hover { transform: scale(1.03); }
+
+  .pyramid-level.l1 {
+    width: 52%;
+    background: linear-gradient(135deg, var(--accent), #a01f24);
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .pyramid-level.l2 {
+    width: 64%;
+    background: rgba(193,39,45,0.12);
+    border: 1px solid rgba(193,39,45,0.25);
+  }
+
+  .pyramid-level.l3 {
+    width: 76%;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+  }
+
+  .pyramid-level.l4 {
+    width: 88%;
+    background: rgba(0,0,0,0.03);
+    border: 1px solid var(--border);
+    color: var(--dim);
+  }
+
+  /* ===== ENDING ===== */
+  .ending {
+    text-align: center;
+    padding: 6rem 2rem;
+    background: var(--ink);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ending::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(232,168,56,0.06), transparent);
+    pointer-events: none;
+  }
+
+  .ending-text {
+    position: relative;
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    line-height: 2.2;
+    color: rgba(255,255,255,0.85);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .ending-text .em {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .ending-text .gold {
+    color: #e8a838;
+    font-weight: 700;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    background: var(--paper);
+  }
+
+  .footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+  }
+
+  .footer a { color: var(--accent); text-decoration: none; }
+
+  /* ===== SPELL / ACCENT ===== */
+  .spell {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ===== PRINT (PDF) — force animated sections visible & keep dark fills ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .section { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .hero { min-height: auto; padding: 4rem 2rem; }
+    .scroll-hint { display: none; }
+    .hero-tag, .hero-title, .hero-subtitle, .hero-divider { opacity: 1 !important; animation: none !important; }
+    .big-statement, .terminal, .ending, .info-card, .triad-card, .dyad, .quote-block, .pyramid { break-inside: avoid; }
+  }
+
+  @media (max-width: 700px) {
+    .triad { grid-template-columns: 1fr; }
+    .dyad-head, .dyad-row { grid-template-columns: 1fr; }
+    .dyad-cell.torn { border-left: none; border-top: 2px solid var(--accent); }
+    .dyad-head .hcell.torn { border-top: none; }
+    .pyramid-level.l1 { width: 70%; }
+    .pyramid-level.l2 { width: 80%; }
+    .pyramid-level.l3 { width: 90%; }
+    .pyramid-level.l4 { width: 98%; }
+    .article { padding: 3rem 1.2rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-particles">
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-tag">推演 · AI · 3D · 空间计算</p>
+    <h1 class="hero-title">元宇宙，<br>这一次可能是<span class="highlight">真的</span></h1>
+    <p class="hero-subtitle">Pico 发布了 Space Pro，华为的 Remy 让一部手机 5 分钟就能拍出一个 3D 空间。AI 正在让 3D 内容的生产成本崩塌，我们几年前想象的元宇宙，可能真的要来了。但它会先从哪里爆发？</p>
+    <div class="hero-divider"></div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ARTICLE -->
+<main class="article">
+
+  <!-- 01 -->
+  <div class="section">
+    <div class="section-number">01</div>
+    <div class="section-title">两个产品，一个信号</div>
+
+    <p>最近有两个产品让我停下来想了很久。</p>
+
+    <p>第一个是 <strong>Pico Space Pro</strong>。12 月 2 日，字节跳动旗下的 Pico 在北京发布了这台旗舰头显：Micro-OLED 屏幕，单眼 3840×3552；头显本体大约 264 克，通过线缆连接一个 390 克的计算主机；国内 256GB 版本售价 15,999 元。它的系统 PICO OS 6，思路和苹果的 visionOS 很像，2D 应用和 3D 应用可以在同一个空间里同时运行。</p>
+
+    <p>第二个是 <strong>Remy</strong>，华为和 KIRI 合作的一款"3D 空间记忆" App。用手机围着一个物体或者一个场景拍一圈视频，大约 5 分钟，就能生成一个 3D 空间（技术上用的是 3D Gaussian Splatting，也就是"3D 高斯泼溅"），在手机本地渲染，存进图库，可以直接分享。</p>
+
+    <p>一个是显示端，一个是生产端。放在一起看，信号很清楚：</p>
+
+    <div class="big-statement">
+      <p class="serif">做一个 3D 世界，<br>正在从"一个团队干几个月"<br>变成<span class="gold">"一个人拍一圈视频"</span>。</p>
+    </div>
+
+    <p>这让我想起几年前大家都在谈的元宇宙。那一轮热潮退得很快，很多人觉得它是一场泡沫。但我现在越来越觉得：<em>元宇宙不是错了，只是早了。</em></p>
+  </div>
+
+  <!-- 02 -->
+  <div class="section">
+    <div class="section-number">02</div>
+    <div class="section-title">上一次，元宇宙为什么没来</div>
+
+    <p>2021 年那一轮元宇宙，回头看，卡在两个地方。</p>
+
+    <div class="info-card">
+      <div class="info-card-title">上一轮元宇宙的两个死结</div>
+      <div class="move">
+        <span class="n">KNOT 01 — 内容太贵</span>
+        <p class="t">一个像样的 3D 场景，要建模、贴图、打光、写交互，<b>一个团队几周到几个月。</b>内容贵，就只能由大公司来做；只有大公司在做，世界就注定是空的。一个靠官方填内容的世界，永远填不满。</p>
+      </div>
+      <div class="move">
+        <span class="n">KNOT 02 — 没有理由去</span>
+        <p class="t">设备又重又贵，戴久了不舒服；朋友不在里面，生活也不在里面。<b>用户没有一个每天都要进去的理由。</b></p>
+      </div>
+    </div>
+
+    <p>这两个死结是相互加强的：内容少，所以没人去；没人去，所以没人愿意做内容。这和 2007 年之前的移动互联网很像，WAP 网站做得再多，用户也只是偶尔看一眼。</p>
+
+    <p>而 AI，正在先解开第一个死结。</p>
+  </div>
+
+  <!-- 03 -->
+  <div class="section">
+    <div class="section-number">03</div>
+    <div class="section-title">AI 让 3D 的生产成本崩塌</div>
+
+    <p>AI 对 3D 内容的冲击，不是在某一个环节上提效，而是<strong>在三个层面同时把成本打下来</strong>：</p>
+
+    <div class="triad">
+      <div class="triad-card">
+        <div class="ic">采</div>
+        <div class="h">采集</div>
+        <div class="d">过去要激光扫描和专业设备。现在一部手机拍一圈视频，几分钟就能重建出一个真实空间。Remy 就是这一层。</div>
+      </div>
+      <div class="triad-card">
+        <div class="ic">生</div>
+        <div class="h">生成</div>
+        <div class="d">过去一个场景要做几个月。现在 World Labs 的 Marble 用一句话或一张图就能生成一个可以导出的 3D 世界。</div>
+      </div>
+      <div class="triad-card">
+        <div class="ic">动</div>
+        <div class="h">交互</div>
+        <div class="d">过去要程序员写脚本、策划写剧情。现在 Google 的 Genie 3 能实时生成可交互的环境，NPC 可以由大模型驱动。</div>
+      </div>
+    </div>
+    <div class="triad-skeleton">3D 内容成本 = <b>采集</b> × <b>生成</b> × <b>交互</b>，三个因子同时趋近于零</div>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dot r"></div>
+        <div class="terminal-dot y"></div>
+        <div class="terminal-dot g"></div>
+        <span class="terminal-label">cost — build a 3D space</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="prompt-symbol">❯ </span><span class="prompt-text">build("我家客厅", era="2021")</span></div>
+        <div class="output">⣿ 3D 建模师 × 1 · 贴图 · 打光 · 约 2 周</div>
+        <div class="pick">↳ cost: ¥ 数万</div>
+        <div style="margin-top:1rem"><span class="prompt-symbol">❯ </span><span class="prompt-text">build("我家客厅", era="2026")</span></div>
+        <div class="output">⣿ 手机绕一圈 · 3D 高斯泼溅 · 本地重建 · 约 5 分钟</div>
+        <div class="pick">↳ cost: ≈ 0<span class="typing-cursor"></span></div>
+      </div>
+    </div>
+
+    <p>这个变化有多大？我想起拍照。胶片时代，一张照片要买胶卷、冲洗，每按一次快门都有成本；数码相机和手机出现之后，拍照的边际成本变成零，<em>人类一年拍的照片，从几百亿张变成了上万亿张。</em></p>
+
+    <p>3D 正在经历同样的事情。</p>
+  </div>
+
+  <!-- 04 -->
+  <div class="section">
+    <div class="section-number">04</div>
+    <div class="section-title">3D 会变成新的照片</div>
+
+    <p>生产成本崩塌之后，3D 内容的性质也会跟着变。我看到三个结构性的变化：</p>
+
+    <div class="info-card">
+      <div class="info-card-title">3D 内容的三个变化</div>
+      <div class="move">
+        <span class="n">SHIFT 01 — 从专业资产，到个人记录</span>
+        <p class="t">Remy 把自己叫"空间记忆"，这个名字取得很准。以后记录孩子的生日、旅行去过的地方、老家的房子，<b>存下来的可能不是一张照片，而是一个能走进去的空间。</b>3D 会从游戏公司的资产，变成普通人的记录方式。</p>
+      </div>
+      <div class="move">
+        <span class="n">SHIFT 02 — 从"大家看同一份"，到"为你生成"</span>
+        <p class="t">移动互联网的推荐算法，是从海量已有内容里，挑出最适合你的那一条。<b>AI 时代的 3D 世界，可能是直接为你生成的。</b>同一个故事，每个人进去看到的世界都不一样。</p>
+      </div>
+      <div class="move">
+        <span class="n">SHIFT 03 — 格式换代</span>
+        <p class="t">3D 的主流表示，正在从多边形网格，转向高斯泼溅和神经表示。<b>这一层会出现新的"JPEG"，也会有新的标准之争。</b>谁定义了格式，谁就占住了基础设施。</p>
+      </div>
+    </div>
+
+    <div class="big-statement">
+      <p class="serif">文字、图片、视频之后，<br><span class="gold">空间</span>会成为下一种大众媒介。</p>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="section">
+    <div class="section-number">05</div>
+    <div class="section-title">像移动互联网吗？像，但卡点换了</div>
+
+    <p>我的直觉是：这里会有一次像移动互联网一样的大爆发。但想清楚这件事，要先回头看移动互联网到底是怎么爆发的。</p>
+
+    <p>移动互联网的爆发，靠的是<strong>两个条件同时成立</strong>：</p>
+
+    <div class="dyad">
+      <div class="dyad-head">
+        <div class="hcell flat">移动互联网（2007–2015）</div>
+        <div class="hcell torn">3D / 空间时代（现在）</div>
+      </div>
+      <div class="dyad-row">
+        <div class="dyad-cell flat">生产便宜了：手机摄像头 + 4G，人人能拍、能发。</div>
+        <div class="dyad-cell torn">生产便宜了：AI 让采集、生成、交互的成本同时崩塌。<b>✓ 正在成立</b></div>
+      </div>
+      <div class="dyad-row">
+        <div class="dyad-cell flat">终端普及了：智能手机几十亿台，每天看上百次。</div>
+        <div class="dyad-cell torn">终端还没普及：旗舰头显一万六、还要连线，全行业年出货是千万级，不是十亿级。<b>✕ 尚未成立</b></div>
+      </div>
+      <div class="dyad-row">
+        <div class="dyad-cell flat">杀手级应用：微信、Instagram、抖音。</div>
+        <div class="dyad-cell torn">杀手级应用：还没出现。</div>
+      </div>
+    </div>
+
+    <p>所以我的判断是：<strong>AI 补上了供给端，但终端这个条件还没满足。</strong>Space Pro 是一台好设备，但它的价格和形态决定了它是先行者的工具，不是大众的入口。</p>
+
+    <p>还要再说一句：<em>AI 解决的是"内容贵"，没有解决"为什么要去"。</em>第二个死结，需要别的东西来解开：更轻的设备、真正的高频场景，以及社交关系的迁移。</p>
+  </div>
+
+  <!-- 06 -->
+  <div class="section">
+    <div class="section-number">06</div>
+    <div class="section-title">第一站是手机，不是头显</div>
+
+    <p>既然生产端已经准备好了，而头显还没普及，那 3D 内容的第一波爆发会发生在哪里？</p>
+
+    <p>答案其实就藏在 Remy 里：<strong>它生成的 3D 空间，存进的是手机图库，不是头显。</strong>用户用手指拖动、转动视角，在一块平面屏幕上"走进"一个空间。</p>
+
+    <div class="quote-block">
+      <span class="quote-mark">"</span>
+      <p>3D 内容的第一波爆发，不会先发生在头显里，而会先发生在手机屏幕上。</p>
+    </div>
+
+    <p>这和移动互联网的历史很像：先有了手机拍照，后来才有 Instagram；先有了大量手机视频，后来才有抖音。<em>内容先在已有的终端上积累起来，新终端出现的时候，才有东西可看。</em></p>
+
+    <p>按这个逻辑，我把未来大概推演成三个阶段。这是推测，不是预测：</p>
+
+    <div class="pyramid">
+      <div class="pyramid-level l1">2031 年以后 · 真正的元宇宙：永续的世界、AI 居民、现实世界的数字孪生</div>
+      <div class="pyramid-level l2">2028–2031 · 3D 成为"可以进去的地方"：轻量眼镜普及，一句话造一个能玩的世界</div>
+      <div class="pyramid-level l3">2026–2028 · 3D 成为一种媒体格式：手机原生支持 3D 拍摄，社交平台出现 3D 帖子</div>
+      <div class="pyramid-level l4">现在 · 生产端就绪：Remy、Marble、Genie；终端端试水：Space Pro、Vision Pro</div>
+    </div>
+
+    <p>第一阶段，手机厂商会把 3D 拍摄做成系统能力，就像当年的人像模式和 Live Photo；电商的商品展示、房产、文旅会最先付钱。第二阶段，眼镜的价格降到手机的水平，戴在脸上成为常态，"能进去、能互动的空间"成为新的消费形态，那时可能会出现 3D 时代的抖音。第三阶段，才是我们几年前想象的那个元宇宙，不过到那时，它大概率已经不叫"元宇宙"了。就像今天没有人把移动互联网叫"信息高速公路"。</p>
+
+    <p>从这个角度看，字节的位置很有意思：它同时握着分发（抖音）和终端（Pico）。<strong>如果只把 Pico 当成一门卖硬件的生意，就浪费了这个位置。</strong></p>
+  </div>
+
+  <!-- 07 -->
+  <div class="section">
+    <div class="section-number">07</div>
+    <div class="section-title">机会在哪里，稀缺的又是什么</div>
+
+    <p>如果用移动互联网来类比，机会大致落在四层：</p>
+
+    <div class="info-card">
+      <div class="info-card-title">3D 时代的四层机会</div>
+      <div class="move">
+        <span class="n">LAYER 01 — 工具层 · 类比当年的美图、剪映</span>
+        <p class="t">3D 采集、编辑、生成工具。<b>门槛已经很低，竞争会非常激烈。</b></p>
+      </div>
+      <div class="move">
+        <span class="n">LAYER 02 — 格式与引擎层 · 类比当年的 H.264、WebKit</span>
+        <p class="t">高斯泼溅的压缩、流式传输、跨端渲染。<b>不显眼，但是基础设施级的机会。</b></p>
+      </div>
+      <div class="move">
+        <span class="n">LAYER 03 — 分发与社交层 · 类比当年的 Instagram、抖音</span>
+        <p class="t">价值最大的一层，<b>但大概率是已有巨头的主场。</b></p>
+      </div>
+      <div class="move">
+        <span class="n">LAYER 04 — 垂直场景 · 现在就有人付钱</span>
+        <p class="t">电商、房产、文旅、教育、工业数字孪生。<b>这些场景不用等头显普及，今天就能做生意。</b></p>
+      </div>
+    </div>
+
+    <p>还有一件事要提醒自己：<strong>当生产成本降到接近零，稀缺的东西就会换掉。</strong>AI 批量生成的劣质 3D 内容一定会泛滥，就像今天到处都是 AI 生成的劣质图片和视频。</p>
+
+    <div class="big-statement">
+      <p class="serif">世界可以无限生成，<br>值得进去的世界，<span class="gold">依然稀缺</span>。</p>
+    </div>
+
+    <p>到那时，真正值钱的是三样东西：<em>注意力、审美，以及真实性。</em>能判断哪个世界值得造、哪个空间值得留下来的人，会比会造世界的人更稀缺。</p>
+  </div>
+
+</main>
+
+<!-- ENDING -->
+<section class="ending section">
+  <div class="ending-text">
+    几年前我们想象的元宇宙，<br>
+    不是错了，<span class="em">只是早了</span>。<br><br>
+    AI 已经让造一个世界的成本开始崩塌，<br>
+    这是爆发的必要条件。<br>
+    而爆发什么时候来，<br>
+    取决于终端什么时候到达十亿人。<br><br>
+    第一站是手机，第二站是眼镜。<br>
+    <span class="gold">空间，会成为下一种大众媒介</span>。
+  </div>
+</section>
+
+<footer class="footer">
+  <p>元宇宙，这一次可能是真的 · 2026 · <a href="../index.html">返回索引</a></p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  window.addEventListener('scroll', () => {
+    const hero = document.querySelector('.hero-content');
+    const scroll = window.scrollY;
+    if (scroll < window.innerHeight) {
+      hero.style.transform = `translateY(${scroll * 0.3}px)`;
+      hero.style.opacity = 1 - (scroll / window.innerHeight) * 0.8;
+    }
+  });
+</script>
+
+</body>
+</html>
