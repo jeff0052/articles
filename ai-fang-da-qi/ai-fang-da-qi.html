@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a1a1a">
+<title>AI 是放大器，热情是原动力</title>
+<meta name="description" content="做游戏的朋友说，AI 是放大器，会放大你的盲区，你最后做不出能玩的游戏。他说得对，也不对。过去要从基层熬几年甚至几十年，现在 AI 一上来就让每个人都是公司老板。">
+<meta property="og:title" content="AI 是放大器，热情是原动力">
+<meta property="og:description" content="这个年代，就要大胆梦想，大胆实践，像疯子一样不断进步。打破旧的经验之谈，去追梦。">
+<meta property="og:type" content="article">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --body: #333333;
+    --paper: #fafaf7;
+    --accent: #c1272d;
+    --dim: #666666;
+    --card-bg: #f0ede6;
+    --border: #d8d4cc;
+    --gold: #b8860b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--paper);
+    color: var(--body);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+  }
+
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .particle:nth-child(1) { left: 15%; top: 30%; animation-delay: 0s; }
+  .particle:nth-child(2) { left: 75%; top: 20%; animation-delay: 1s; }
+  .particle:nth-child(3) { left: 45%; top: 70%; animation-delay: 2s; }
+  .particle:nth-child(4) { left: 85%; top: 55%; animation-delay: 3s; }
+  .particle:nth-child(5) { left: 25%; top: 80%; animation-delay: 4s; }
+  .particle:nth-child(6) { left: 60%; top: 40%; animation-delay: 0.5s; }
+  .particle:nth-child(7) { left: 35%; top: 15%; animation-delay: 2.5s; }
+  .particle:nth-child(8) { left: 90%; top: 75%; animation-delay: 1.5s; }
+
+  @keyframes float {
+    0%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+    20% { opacity: 0.8; }
+    50% { opacity: 0.4; transform: translateY(-40px) scale(1.5); }
+    80% { opacity: 0.6; }
+  }
+
+  @keyframes gridShift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(60px, 60px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #e8a838;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-title .highlight {
+    background: linear-gradient(135deg, #e8a838, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.2em;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    margin: 0.5rem auto 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+  }
+
+  /* ===== MAIN ===== */
+  .article {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  .section {
+    margin-bottom: 5rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    line-height: 1.4;
+    margin-bottom: 2rem;
+    color: var(--ink);
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin-top: 1rem;
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--body);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  strong, b {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  em {
+    font-style: normal;
+    background: linear-gradient(transparent 60%, rgba(184,134,11,0.25) 60%);
+    padding: 0 2px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ===== QUOTE ===== */
+  .quote-block {
+    position: relative;
+    margin: 3rem 0;
+    padding: 2.5rem 2rem 2.5rem 3rem;
+    background: var(--card-bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .quote-block p {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.9;
+  }
+
+  .quote-block .src {
+    display: block;
+    margin-top: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--dim);
+    letter-spacing: 0.05em;
+  }
+
+  .quote-block .quote-mark {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.8rem;
+    font-size: 3rem;
+    color: var(--accent);
+    opacity: 0.3;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  /* ===== BIG STATEMENT ===== */
+  .big-statement {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    margin: 3rem 0;
+    background: var(--ink);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .big-statement::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(232,168,56,0.08), transparent 70%);
+  }
+
+  .big-statement .serif {
+    position: relative;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    line-height: 1.6;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .big-statement .serif .gold { color: #e8a838; }
+
+  /* ===== DYAD (old path vs new path) ===== */
+  .dyad {
+    margin: 3rem 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .dyad-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dyad-head .hcell {
+    padding: 0.9rem 1.4rem;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .dyad-head .hcell.flat { color: var(--dim); background: rgba(0,0,0,0.03); }
+  .dyad-head .hcell.torn { color: #fff; background: var(--accent); }
+
+  .dyad-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dyad-row:not(:last-child) { border-bottom: 1px solid var(--border); }
+
+  .dyad-cell {
+    padding: 1.1rem 1.4rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .dyad-cell.flat {
+    color: var(--dim);
+    background: rgba(0,0,0,0.02);
+  }
+
+  .dyad-cell.torn {
+    color: var(--ink);
+    font-weight: 500;
+    background: linear-gradient(135deg, rgba(193,39,45,0.06), rgba(184,134,11,0.08));
+    border-left: 2px solid var(--accent);
+  }
+
+  /* ===== ENDING ===== */
+  .ending {
+    text-align: center;
+    padding: 6rem 2rem;
+    background: var(--ink);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ending::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(232,168,56,0.06), transparent);
+    pointer-events: none;
+  }
+
+  .ending-text {
+    position: relative;
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    line-height: 2.2;
+    color: rgba(255,255,255,0.85);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .ending-text .em {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .ending-text .gold {
+    color: #e8a838;
+    font-weight: 700;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    background: var(--paper);
+  }
+
+  .footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    margin: 0;
+  }
+
+  .footer a { color: var(--accent); text-decoration: none; }
+
+  /* ===== PRINT (PDF) — force animated sections visible & keep dark fills ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .section { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .hero { min-height: auto; padding: 4rem 2rem; }
+    .scroll-hint { display: none; }
+    .hero-tag, .hero-title, .hero-subtitle, .hero-divider { opacity: 1 !important; animation: none !important; }
+    .big-statement, .ending, .dyad, .quote-block { break-inside: avoid; }
+  }
+
+  @media (max-width: 700px) {
+    .dyad-head, .dyad-row { grid-template-columns: 1fr; }
+    .dyad-cell.torn { border-left: none; border-top: 2px solid var(--accent); }
+    .article { padding: 3rem 1.2rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-particles">
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-tag">随想 · AI · 游戏 · 热情</p>
+    <h1 class="hero-title">AI 是放大器，<br><span class="highlight">热情</span>是原动力</h1>
+    <p class="hero-subtitle">做游戏的朋友说，AI 会放大你的盲区，到最后你也做不出来能玩的游戏。我发现，他说的对，也不对。</p>
+    <div class="hero-divider"></div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ARTICLE -->
+<main class="article">
+
+  <!-- 01 -->
+  <div class="section">
+    <div class="section-number">01</div>
+    <div class="section-title">一盆冷水</div>
+
+    <p>我昨天和我朋友聊天，我想策划一个游戏出来。他专门是设计游戏的。</p>
+
+    <p>他说，现在 AI 是放大器。</p>
+
+    <div class="quote-block">
+      <span class="quote-mark">"</span>
+      <p>你一个没有设计过游戏的人，想要设计游戏很难。你没有审美，你也不知道游戏是怎么做出来的。AI 会放大你的盲区，到最后你也做不出来能玩的游戏。</p>
+      <span class="src">—— 一位做游戏设计的朋友</span>
+    </div>
+
+    <p>起初我听了是很沮丧的。</p>
+
+    <p>但是我自己还是慢慢和 AI 对话，慢慢自己做。</p>
+
+    <p>我发现，<strong>我朋友说的对，也不对。</strong></p>
+  </div>
+
+  <!-- 02 -->
+  <div class="section">
+    <div class="section-number">02</div>
+    <div class="section-title">对，也不对</div>
+
+    <p>对的地方就是，AI 确实是放大器。以我现在的能力，确实没法做出游戏来。</p>
+
+    <p>但是之前，美工要慢慢画，画几年之后才能做设计。策划也要从底层开始做起，慢慢经历几次游戏开发，才能有经验，变成可以做游戏的人。</p>
+
+    <p>之前想实践，需要几年甚至几十年的时间，才能做真正自己喜欢做的事。</p>
+
+    <p>但我不需要从基层做起，<strong>我只需要了解理论知识。</strong></p>
+
+    <div class="dyad">
+      <div class="dyad-head">
+        <div class="hcell flat">之前</div>
+        <div class="hcell torn">现在</div>
+      </div>
+      <div class="dyad-row">
+        <div class="dyad-cell flat">美工慢慢画，画几年之后才能做设计；策划从底层做起，经历几次游戏开发才有经验。</div>
+        <div class="dyad-cell torn">不需要从基层做起，只需要了解理论知识。</div>
+      </div>
+      <div class="dyad-row">
+        <div class="dyad-cell flat">几年甚至几十年，才能做真正自己喜欢做的事。</div>
+        <div class="dyad-cell torn">一上来，每个人都是公司老板。</div>
+      </div>
+    </div>
+
+    <div class="big-statement">
+      <p class="serif">现在，AI 一上来<br>就让<span class="gold">每个人都是公司老板</span>。</p>
+    </div>
+
+    <p>只要不断前进，不断小步快跑，就很快能做出想要的东西。</p>
+  </div>
+
+  <!-- 03 -->
+  <div class="section">
+    <div class="section-number">03</div>
+    <div class="section-title">大胆梦想，大胆实践</div>
+
+    <p>所以这个年代，就要<strong>大胆梦想，大胆实践，像疯子一样不断进步。</strong></p>
+
+    <p>只要你有热情，这个就是所有事的原动力。</p>
+
+    <div class="big-statement">
+      <p class="serif">热情，<br>是所有事的<span class="gold">原动力</span>。</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- ENDING -->
+<section class="ending section">
+  <div class="ending-text">
+    希望生活在这个<span class="em">科技奇点</span>的人类，<br>
+    都能找到自己的热情，大步前进。<br><br>
+    <span class="gold">打破旧的经验之谈，去追梦。</span>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>AI 是放大器，热情是原动力 · 2026 · <a href="../index.html">返回索引</a></p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  window.addEventListener('scroll', () => {
+    const hero = document.querySelector('.hero-content');
+    const scroll = window.scrollY;
+    if (scroll < window.innerHeight) {
+      hero.style.transform = `translateY(${scroll * 0.3}px)`;
+      hero.style.opacity = 1 - (scroll / window.innerHeight) * 0.8;
+    }
+  });
+</script>
+
+</body>
+</html>
