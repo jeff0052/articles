@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1a1a1a">
 <title>AI 是放大器，热情是原动力</title>
-<meta name="description" content="做游戏的朋友说，AI 是放大器，会放大你的盲区，你最后做不出能玩的游戏。他说得对，也不对。过去要从基层熬几年甚至几十年，现在 AI 一上来就让每个人都是公司老板。">
+<meta name="description" content="做游戏的朋友说，AI 是放大器，会放大你的盲区，到最后你也做不出能玩的游戏。他说对了我的起点，却低估了这个时代的斜率：经验来自反馈，而 AI 把反馈的周期从“年”压缩到了“天”。">
 <meta property="og:title" content="AI 是放大器，热情是原动力">
 <meta property="og:description" content="这个年代，就要大胆梦想，大胆实践，像疯子一样不断进步。打破旧的经验之谈，去追梦。">
 <meta property="og:type" content="article">
@@ -16,8 +16,11 @@
     --body: #333333;
     --paper: #fafaf7;
     --accent: #c1272d;
+    --accent2: #1d3557;
     --dim: #666666;
     --card-bg: #f0ede6;
+    --code-bg: #1a1a2e;
+    --code-green: #00ff88;
     --border: #d8d4cc;
     --gold: #b8860b;
   }
@@ -319,6 +322,154 @@
 
   .big-statement .serif .gold { color: #e8a838; }
 
+  /* ===== TERMINAL ===== */
+  .terminal {
+    background: var(--code-bg);
+    border-radius: 12px;
+    margin: 2.5rem 0;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .terminal-dot.r { background: #ff5f56; }
+  .terminal-dot.y { background: #ffbd2e; }
+  .terminal-dot.g { background: #27c93f; }
+
+  .terminal-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.4);
+    margin-left: auto;
+  }
+
+  .terminal-body {
+    padding: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: #ffffff;
+  }
+
+  .terminal-body .prompt-symbol { color: var(--code-green); }
+  .terminal-body .prompt-text { color: rgba(255,255,255,0.9); }
+
+  .terminal-body .output {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .terminal-body .pick {
+    color: #e8a838;
+    font-size: 0.78rem;
+    margin-top: 0.5rem;
+  }
+
+  .typing-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: var(--code-green);
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+  /* ===== INFO CARD ===== */
+  .info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin: 2.5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent2));
+  }
+
+  .info-card-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+
+  .info-card p { color: var(--body); }
+
+  .info-card .move {
+    margin-bottom: 1.4rem;
+  }
+  .info-card .move:last-child { margin-bottom: 0; }
+  .info-card .move .n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .info-card .move .t {
+    font-size: 0.97rem;
+    line-height: 1.85;
+    color: var(--body);
+    margin: 0;
+  }
+  .info-card .move .t b { color: var(--ink); }
+
+  /* ===== CHAIN (热情 → 审美) ===== */
+  .chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin: 2.5rem 0;
+    padding: 1.6rem 1rem;
+    background: rgba(184,134,11,0.08);
+    border: 1px dashed var(--gold);
+    border-radius: 12px;
+  }
+  .chain .node {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+  }
+  .chain .node.hot { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .chain .arr { font-family: 'JetBrains Mono', monospace; color: var(--gold); font-weight: 700; }
+
+  /* ===== INLINE LINK ===== */
+  .article p a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(193,39,45,0.3);
+  }
+  .article p a:hover { border-bottom-color: var(--accent); }
+
   /* ===== DYAD (old path vs new path) ===== */
   .dyad {
     margin: 3rem 0;
@@ -428,12 +579,22 @@
     .hero { min-height: auto; padding: 4rem 2rem; }
     .scroll-hint { display: none; }
     .hero-tag, .hero-title, .hero-subtitle, .hero-divider { opacity: 1 !important; animation: none !important; }
-    .big-statement, .ending, .dyad, .quote-block { break-inside: avoid; }
+    .big-statement, .ending, .dyad, .quote-block, .terminal, .info-card, .chain { break-inside: avoid; }
   }
 
   @media (max-width: 700px) {
     .dyad-head, .dyad-row { grid-template-columns: 1fr; }
+    .dyad-head { display: none; }
     .dyad-cell.torn { border-left: none; border-top: 2px solid var(--accent); }
+    .dyad-cell.flat::before, .dyad-cell.torn::before {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.3rem;
+    }
+    .dyad-cell.flat::before { content: '之前'; color: var(--dim); }
+    .dyad-cell.torn::before { content: '现在'; color: var(--accent); }
     .article { padding: 3rem 1.2rem 4rem; }
   }
 </style>
@@ -452,7 +613,7 @@
   <div class="hero-content">
     <p class="hero-tag">随想 · AI · 游戏 · 热情</p>
     <h1 class="hero-title">AI 是放大器，<br><span class="highlight">热情</span>是原动力</h1>
-    <p class="hero-subtitle">做游戏的朋友说，AI 会放大你的盲区，到最后你也做不出来能玩的游戏。我发现，他说的对，也不对。</p>
+    <p class="hero-subtitle">做游戏的朋友说，AI 会放大你的盲区，到最后你也做不出来能玩的游戏。他说的对，也不对——他说对了我的起点，却低估了这个时代的斜率。</p>
     <div class="hero-divider"></div>
   </div>
   <div class="scroll-hint">SCROLL</div>
@@ -466,35 +627,107 @@
     <div class="section-number">01</div>
     <div class="section-title">一盆冷水</div>
 
-    <p>我昨天和我朋友聊天，我想策划一个游戏出来。他专门是设计游戏的。</p>
+    <p>我昨天和一个朋友聊天，聊到我想策划一个游戏。</p>
 
-    <p>他说，现在 AI 是放大器。</p>
+    <p>他是专门做游戏设计的。听完我的想法，他没有急着评价我的创意，而是先给我泼了一盆冷水。</p>
 
     <div class="quote-block">
       <span class="quote-mark">"</span>
-      <p>你一个没有设计过游戏的人，想要设计游戏很难。你没有审美，你也不知道游戏是怎么做出来的。AI 会放大你的盲区，到最后你也做不出来能玩的游戏。</p>
+      <p>现在 AI 是放大器。你一个没有设计过游戏的人，想要设计游戏很难。你没有审美，你也不知道游戏是怎么做出来的。AI 会放大你的盲区，到最后你也做不出来能玩的游戏。</p>
       <span class="src">—— 一位做游戏设计的朋友</span>
     </div>
 
     <p>起初我听了是很沮丧的。</p>
 
+    <p>这种沮丧很真实。因为一个专业的人说出这样的话，背后往往是很多年的行业经验。在他的世界里，"有个好点子"的人大概从来都不缺，缺的是能把点子真正做成一款游戏的人。</p>
+
     <p>但是我自己还是慢慢和 AI 对话，慢慢自己做。</p>
 
-    <p>我发现，<strong>我朋友说的对，也不对。</strong></p>
+    <p>做着做着，我发现，<strong>我朋友说的对，也不对。</strong></p>
   </div>
 
   <!-- 02 -->
   <div class="section">
     <div class="section-number">02</div>
-    <div class="section-title">对，也不对</div>
+    <div class="section-title">他说对的部分：放大器不挑信号</div>
 
-    <p>对的地方就是，AI 确实是放大器。以我现在的能力，确实没法做出游戏来。</p>
+    <p>对的地方就是，AI 确实是放大器。</p>
 
-    <p>但是之前，美工要慢慢画，画几年之后才能做设计。策划也要从底层开始做起，慢慢经历几次游戏开发，才能有经验，变成可以做游戏的人。</p>
+    <p>放大器有一个特点：<strong>它不挑信号。</strong>你输入的是一段清晰的旋律，它就放大旋律；你输入的是杂音，它就把杂音放大。</p>
 
-    <p>之前想实践，需要几年甚至几十年的时间，才能做真正自己喜欢做的事。</p>
+    <p>AI 也是一样。你有判断力，它就放大你的判断力；你有盲区，它也会忠实地把你的盲区放大。一个不懂游戏的人，让 AI 一口气生成关卡、角色、数值和美术，最后得到的，很可能是一大堆看起来很完整、但根本不好玩的东西。</p>
 
-    <p>但我不需要从基层做起，<strong>我只需要了解理论知识。</strong></p>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dot r"></div>
+        <div class="terminal-dot y"></div>
+        <div class="terminal-dot g"></div>
+        <span class="terminal-label">amplifier — 放大器不挑信号</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="prompt-symbol">❯ </span><span class="prompt-text">amplify(判断力)</span></div>
+        <div class="output">⣿ 输出：一个有方向的作品</div>
+        <div style="margin-top:0.6rem"><span class="prompt-symbol">❯ </span><span class="prompt-text">amplify(盲区)</span></div>
+        <div class="output">⣿ 输出：一堆看似完整、却不好玩的东西</div>
+        <div style="margin-top:0.6rem"><span class="prompt-symbol">❯ </span><span class="prompt-text">amplify(0)</span></div>
+        <div class="output">⣿ 输出：0</div>
+        <div class="pick">↳ 倍数再高，输入是零，输出也是零<span class="typing-cursor"></span></div>
+      </div>
+    </div>
+
+    <p>我之前写过一篇<a href="../ai-aesthetic/ai-aesthetic.html">《AI 时代，审美才是最高级的生产力》</a>，里面说的也是同一件事：AI 负责放大，人负责判断。判断是那个被放大的信号。</p>
+
+    <p>所以我承认：<strong>以我现在的能力，确实没法做出游戏来。</strong></p>
+
+    <p>我没有设计过一款游戏，没有经历过一次完整的开发，也没有被真实的玩家检验过。在游戏设计这件事上，我的审美几乎还是一片空白。</p>
+
+    <p>这一点，我朋友说得一点没错。</p>
+  </div>
+
+  <!-- 03 -->
+  <div class="section">
+    <div class="section-number">03</div>
+    <div class="section-title">旧的路径：用"年"来计算的成长</div>
+
+    <p>但问题是：一个人的审美和经验，到底是怎么来的？</p>
+
+    <p>在过去，答案只有一个字：<strong>熬。</strong></p>
+
+    <p>美工要慢慢画，画几年之后，才有机会做设计。策划也要从底层开始做起，从最基础的执行工作做起，慢慢经历几次游戏开发，才能有经验，变成可以做游戏的人。</p>
+
+    <p>为什么要熬这么久？</p>
+
+    <p>因为经验，本质上来自<strong>反馈</strong>。你做了一个决定，看到结果，修正自己的判断，再做下一个决定。审美也是这样，在一次次"这里好""这里不对"的结果里，被慢慢校准出来的。</p>
+
+    <p>而在传统的游戏工业里，一次完整的反馈，往往就是一个完整的项目。一个项目做下来，短则一两年，长则好几年。一个人就算运气很好，十年里也只能完整地经历几次。</p>
+
+    <div class="big-statement">
+      <p class="serif">过去，经验之所以昂贵，<br>是因为<span class="gold">每一次反馈都太慢了</span>。</p>
+    </div>
+
+    <p>所以之前想实践，需要几年甚至几十年的时间，才能做真正自己喜欢做的事。</p>
+
+    <p>很多人在熬的过程中，热情被一点点磨掉了。等终于有资格做自己想做的游戏时，已经不再是当初那个想做游戏的人了。</p>
+  </div>
+
+  <!-- 04 -->
+  <div class="section">
+    <div class="section-number">04</div>
+    <div class="section-title">他说错的部分：反馈的周期被压缩了</div>
+
+    <p>我朋友没有算进去的，是另一件事：<strong>AI 放大的不只是盲区，还有反馈的速度。</strong></p>
+
+    <p>我不需要从基层做起，我只需要了解理论知识。</p>
+
+    <p>游戏设计其实有一套相当成熟的理论。核心循环怎么搭，让玩家愿意一局接一局地玩下去；MDA 框架怎么从机制（Mechanics）推到动态（Dynamics），再推到玩家最终感受到的体验（Aesthetics）；心流怎么在挑战和能力之间维持平衡，让人既不无聊也不焦虑。</p>
+
+    <p>有意思的是，MDA 里的那个 A，常被译作"美学"，指的正是玩家感受到的情感体验。我朋友说我"没有审美"，而在游戏设计里，"审美"至少有一部分，是可以被拆开、被理解、被学习的。</p>
+
+    <p>过去，这些知识藏在书里，藏在老策划的脑子里。现在，我可以随时向 AI 提问，让它把每一个概念讲到我真正听懂为止。</p>
+
+    <p>更重要的是，理论之外的执行部分——画图、写代码、做数值表、搭原型——AI 都能先帮我做出一个版本。</p>
+
+    <p>这意味着，过去要一个项目才能换来的一次反馈，现在可能一天、甚至一个下午就能换来一次。</p>
 
     <div class="dyad">
       <div class="dyad-head">
@@ -502,8 +735,16 @@
         <div class="hcell torn">现在</div>
       </div>
       <div class="dyad-row">
-        <div class="dyad-cell flat">美工慢慢画，画几年之后才能做设计；策划从底层做起，经历几次游戏开发才有经验。</div>
+        <div class="dyad-cell flat">美工慢慢画，画几年之后才能做设计。</div>
+        <div class="dyad-cell torn">一个想法，当天就能变成看得见的画面。</div>
+      </div>
+      <div class="dyad-row">
+        <div class="dyad-cell flat">策划从底层做起，经历几次游戏开发才有经验。</div>
         <div class="dyad-cell torn">不需要从基层做起，只需要了解理论知识。</div>
+      </div>
+      <div class="dyad-row">
+        <div class="dyad-cell flat">一次反馈 = 一个项目，以"年"计算。</div>
+        <div class="dyad-cell torn">一次反馈 = 一个原型，以"天"计算。</div>
       </div>
       <div class="dyad-row">
         <div class="dyad-cell flat">几年甚至几十年，才能做真正自己喜欢做的事。</div>
@@ -512,24 +753,102 @@
     </div>
 
     <div class="big-statement">
-      <p class="serif">现在，AI 一上来<br>就让<span class="gold">每个人都是公司老板</span>。</p>
+      <p class="serif">经验 = 反馈的次数 × 每次反思的深度<br>AI 改变的，是<span class="gold">反馈的次数</span>。</p>
     </div>
 
-    <p>只要不断前进，不断小步快跑，就很快能做出想要的东西。</p>
+    <p>所以我朋友说对了我的起点，却低估了我的斜率。</p>
+
+    <p><em>起点低不可怕，可怕的是用旧时代的斜率，去推算新时代的终点。</em></p>
   </div>
 
-  <!-- 03 -->
+  <!-- 05 -->
   <div class="section">
-    <div class="section-number">03</div>
-    <div class="section-title">大胆梦想，大胆实践</div>
+    <div class="section-number">05</div>
+    <div class="section-title">每个人都是公司老板</div>
+
+    <p>现在，AI 一上来就让每个人都是公司老板。</p>
+
+    <p>你有了美术，有了程序，有了策划助理，有了测试，甚至有了一个随时可以讨论的顾问。过去要组一个团队、拉一笔投资才能开始的事，现在一个人就能开始。</p>
+
+    <p>但老板这个角色，本身也有门槛。</p>
+
+    <p>老板不需要亲自画每一张图、写每一行代码，但老板必须做好三件事：</p>
+
+    <div class="info-card">
+      <div class="info-card-title">一个人的公司，老板要做的三件事</div>
+      <div class="move">
+        <span class="n">01 — 提出关键的问题</span>
+        <p class="t">这个游戏到底好玩在哪里？玩家为什么愿意玩第二局？<b>问题问对了，AI 才知道往哪里使劲。</b></p>
+      </div>
+      <div class="move">
+        <span class="n">02 — 做出判断</span>
+        <p class="t">AI 可以给你十个方案，但你得说出"就是这一个"，以及为什么。<b>判断，是被放大的那个信号。</b></p>
+      </div>
+      <div class="move">
+        <span class="n">03 — 承担方向</span>
+        <p class="t">什么时候继续，什么时候推翻重来，什么时候果断放弃。<b>方向错了，跑得越快，离得越远。</b></p>
+      </div>
+    </div>
+
+    <p>这也正好回应了我朋友的担心。盲区不会因为用了 AI 就自动消失，但盲区可以被一次又一次的反馈照亮。</p>
+
+    <p>只要不断前进，不断小步快跑，就很快能做出想要的东西。</p>
+
+    <p>小步快跑的关键，不只是"快"，而是每一步都要拿到<strong>真实的反馈</strong>：做一个最小的原型，自己先玩，再拿给朋友玩。看他们在哪里笑，在哪里皱眉，在哪里放下手机。然后改，再玩，再改。</p>
+
+    <p>甚至，那个给我泼冷水的朋友，恰恰可能是最好的第一个玩家。</p>
+
+    <div class="big-statement">
+      <p class="serif">审美不是天生的，也不只是熬出来的。<br>审美是在一次次"这里不对"里，<br><span class="gold">被校准出来的</span>。</p>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="section">
+    <div class="section-number">06</div>
+    <div class="section-title">打破旧的经验之谈</div>
+
+    <p>"先熬十年，再谈理想。"这句话，在过去是对的。</p>
+
+    <p>但任何经验之谈，都是某个时代的产物。它建立在那个时代的前提之上：做东西很贵，试错很贵，机会很少，所以一个人要先熬够资历，才有资格做决定。</p>
+
+    <p>我在<a href="../human-os-redesign/human-os-redesign.html">《从生存文明进入探索文明》</a>里问过一个问题：这些经验到底是真理，还是某个时代的产物？</p>
+
+    <p>当做东西不再那么贵，试错不再那么贵，机会也不再那么少，建立在这些前提之上的经验，就需要被重新审视。</p>
 
     <p>所以这个年代，就要<strong>大胆梦想，大胆实践，像疯子一样不断进步。</strong></p>
 
-    <p>只要你有热情，这个就是所有事的原动力。</p>
+    <p>"像疯子一样"，不是不计后果地蛮干，而是当别人还在计算"我有没有资格"的时候，你已经做完了第十个版本。</p>
 
     <div class="big-statement">
-      <p class="serif">热情，<br>是所有事的<span class="gold">原动力</span>。</p>
+      <p class="serif">别人还在问"我有没有资格"，<br>你已经做完了<span class="gold">第十个版本</span>。</p>
     </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="section">
+    <div class="section-number">07</div>
+    <div class="section-title">热情，是所有事的原动力</div>
+
+    <p>当工具不再是门槛，当资历不再是门槛，真正剩下的门槛，只有一个：<strong>你愿不愿意一直做下去。</strong></p>
+
+    <p>第一个原型多半是粗糙的，第十个版本可能依然不够好玩。能让一个人坚持做到第一百个版本的，不是天赋，也不是资源，而是热情。</p>
+
+    <p>只要你有热情，这个就是所有事的原动力。</p>
+
+    <p>热情决定你愿意迭代多少次；迭代的次数，决定你能拿到多少反馈；反馈积累成经验，经验最终长成你的审美。</p>
+
+    <div class="chain">
+      <span class="node hot">热情</span><span class="arr">→</span>
+      <span class="node">迭代</span><span class="arr">→</span>
+      <span class="node">反馈</span><span class="arr">→</span>
+      <span class="node">经验</span><span class="arr">→</span>
+      <span class="node hot">审美</span>
+    </div>
+
+    <p>过去，这条链路的每一环都很慢，热情往往撑不到最后。</p>
+
+    <p>现在，AI 把中间的每一环都加速了。<em>热情第一次有机会，在被耗尽之前，变成作品。</em></p>
   </div>
 
 </main>
@@ -537,6 +856,10 @@
 <!-- ENDING -->
 <section class="ending section">
   <div class="ending-text">
+    我朋友说得对，AI 是放大器。<br>
+    但它放大的，不只是盲区。<br>
+    它也放大好奇心、行动力，<br>
+    和一个普通人想做成一件事的<span class="em">决心</span>。<br><br>
     希望生活在这个<span class="em">科技奇点</span>的人类，<br>
     都能找到自己的热情，大步前进。<br><br>
     <span class="gold">打破旧的经验之谈，去追梦。</span>
