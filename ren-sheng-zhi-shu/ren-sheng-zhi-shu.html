@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a1a1a">
+<title>把自己的人生，活成一个质数</title>
+<meta name="description" content="如果把所有人都放到一条数轴上，那些留下名字的人，就像数轴上的质数：不能被别人替代，也不是别人相乘的结果。AI 时代，你不必比它更聪明，但可以把这一生过成别人无法替代的样子，并且忠实地记录下来。">
+<meta property="og:title" content="把自己的人生，活成一个质数">
+<meta property="og:description" content="忠实地记录这个时代，感受这个时代，做自己人生的质数。">
+<meta property="og:type" content="article">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --body: #333333;
+    --paper: #fafaf7;
+    --accent: #c1272d;
+    --accent2: #1d3557;
+    --dim: #666666;
+    --card-bg: #f0ede6;
+    --code-bg: #1a1a2e;
+    --code-green: #00ff88;
+    --border: #d8d4cc;
+    --gold: #b8860b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--paper);
+    color: var(--body);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+  }
+
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .particle:nth-child(1) { left: 15%; top: 30%; animation-delay: 0s; }
+  .particle:nth-child(2) { left: 75%; top: 20%; animation-delay: 1s; }
+  .particle:nth-child(3) { left: 45%; top: 70%; animation-delay: 2s; }
+  .particle:nth-child(4) { left: 85%; top: 55%; animation-delay: 3s; }
+  .particle:nth-child(5) { left: 25%; top: 80%; animation-delay: 4s; }
+  .particle:nth-child(6) { left: 60%; top: 40%; animation-delay: 0.5s; }
+  .particle:nth-child(7) { left: 35%; top: 15%; animation-delay: 2.5s; }
+  .particle:nth-child(8) { left: 90%; top: 75%; animation-delay: 1.5s; }
+
+  @keyframes float {
+    0%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+    20% { opacity: 0.8; }
+    50% { opacity: 0.4; transform: translateY(-40px) scale(1.5); }
+    80% { opacity: 0.6; }
+  }
+
+  @keyframes gridShift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(60px, 60px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #e8a838;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-title .highlight {
+    background: linear-gradient(135deg, #e8a838, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.2em;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    margin: 0.5rem auto 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+  }
+
+  /* ===== MAIN ===== */
+  .article {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  .section {
+    margin-bottom: 5rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 900;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    line-height: 1.4;
+    margin-bottom: 2rem;
+    color: var(--ink);
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin-top: 1rem;
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--body);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  strong, b {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  em {
+    font-style: normal;
+    background: linear-gradient(transparent 60%, rgba(184,134,11,0.25) 60%);
+    padding: 0 2px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ===== QUOTE ===== */
+  .quote-block {
+    position: relative;
+    margin: 3rem 0;
+    padding: 2.5rem 2rem 2.5rem 3rem;
+    background: var(--card-bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .quote-block p {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.9;
+  }
+
+  .quote-block .src {
+    display: block;
+    margin-top: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--dim);
+    letter-spacing: 0.05em;
+  }
+
+  .quote-block .quote-mark {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.8rem;
+    font-size: 3rem;
+    color: var(--accent);
+    opacity: 0.3;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  /* ===== BIG STATEMENT ===== */
+  .big-statement {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    margin: 3rem 0;
+    background: var(--ink);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .big-statement::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(232,168,56,0.08), transparent 70%);
+  }
+
+  .big-statement .serif {
+    position: relative;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    line-height: 1.6;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .big-statement .serif .gold { color: #e8a838; }
+
+  /* ===== TERMINAL ===== */
+  .terminal {
+    background: var(--code-bg);
+    border-radius: 12px;
+    margin: 2.5rem 0;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .terminal-dot.r { background: #ff5f56; }
+  .terminal-dot.y { background: #ffbd2e; }
+  .terminal-dot.g { background: #27c93f; }
+
+  .terminal-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.4);
+    margin-left: auto;
+  }
+
+  .terminal-body {
+    padding: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: #ffffff;
+  }
+
+  .terminal-body .prompt-symbol { color: var(--code-green); }
+  .terminal-body .prompt-text { color: rgba(255,255,255,0.9); }
+
+  .terminal-body .output {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .terminal-body .pick {
+    color: #e8a838;
+    font-size: 0.78rem;
+    margin-top: 0.5rem;
+  }
+
+  .typing-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: var(--code-green);
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+  /* ===== INFO CARD ===== */
+  .info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin: 2.5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent2));
+  }
+
+  .info-card-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+
+  .info-card p { color: var(--body); }
+
+  .info-card .move {
+    margin-bottom: 1.4rem;
+  }
+  .info-card .move:last-child { margin-bottom: 0; }
+  .info-card .move .n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .info-card .move .t {
+    font-size: 0.97rem;
+    line-height: 1.85;
+    color: var(--body);
+    margin: 0;
+  }
+  .info-card .move .t b { color: var(--ink); }
+
+  /* ===== CHAIN (热情 → 审美) ===== */
+  .chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin: 2.5rem 0;
+    padding: 1.6rem 1rem;
+    background: rgba(184,134,11,0.08);
+    border: 1px dashed var(--gold);
+    border-radius: 12px;
+  }
+  .chain .node {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+  }
+  .chain .node.hot { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .chain .arr { font-family: 'JetBrains Mono', monospace; color: var(--gold); font-weight: 700; }
+
+  /* ===== INLINE LINK ===== */
+  .article p a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(193,39,45,0.3);
+  }
+  .article p a:hover { border-bottom-color: var(--accent); }
+
+  /* ===== DYAD (old path vs new path) ===== */
+  .dyad {
+    margin: 3rem 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .dyad-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dyad-head .hcell {
+    padding: 0.9rem 1.4rem;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .dyad-head .hcell.flat { color: var(--dim); background: rgba(0,0,0,0.03); }
+  .dyad-head .hcell.torn { color: #fff; background: var(--accent); }
+
+  .dyad-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dyad-row:not(:last-child) { border-bottom: 1px solid var(--border); }
+
+  .dyad-cell {
+    padding: 1.1rem 1.4rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .dyad-cell.flat {
+    color: var(--dim);
+    background: rgba(0,0,0,0.02);
+  }
+
+  .dyad-cell.torn {
+    color: var(--ink);
+    font-weight: 500;
+    background: linear-gradient(135deg, rgba(193,39,45,0.06), rgba(184,134,11,0.08));
+    border-left: 2px solid var(--accent);
+  }
+
+  /* ===== NUMBER LINE ===== */
+  .numline { margin: 2.5rem 0; }
+  .numline .cells { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+  .numline .cells span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 0.6rem 0;
+    border-radius: 6px;
+    color: var(--dim);
+    background: var(--card-bg);
+  }
+  .numline .cells .p { color: #fff; background: var(--accent); font-weight: 700; }
+  .numline .cap { font-size: 0.85rem; color: var(--dim); text-align: center; margin: 1rem 0 0; line-height: 1.7; }
+
+  /* ===== ENDING ===== */
+  .ending {
+    text-align: center;
+    padding: 6rem 2rem;
+    background: var(--ink);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ending::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(232,168,56,0.06), transparent);
+    pointer-events: none;
+  }
+
+  .ending-text {
+    position: relative;
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    line-height: 2.2;
+    color: rgba(255,255,255,0.85);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .ending-text .em {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .ending-text .gold {
+    color: #e8a838;
+    font-weight: 700;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    background: var(--paper);
+  }
+
+  .footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    margin: 0;
+  }
+
+  .footer a { color: var(--accent); text-decoration: none; }
+
+  /* ===== PRINT (PDF) — force animated sections visible & keep dark fills ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .section { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .hero { min-height: auto; padding: 4rem 2rem; }
+    .scroll-hint { display: none; }
+    .hero-tag, .hero-title, .hero-subtitle, .hero-divider { opacity: 1 !important; animation: none !important; }
+    .big-statement, .ending, .dyad, .quote-block, .terminal, .info-card, .chain, .numline { break-inside: avoid; }
+  }
+
+  @media (max-width: 700px) {
+    .dyad-head, .dyad-row { grid-template-columns: 1fr; }
+    .dyad-head { display: none; }
+    .dyad-cell.torn { border-left: none; border-top: 2px solid var(--accent); }
+    .dyad-cell.flat::before, .dyad-cell.torn::before {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.3rem;
+    }
+    .dyad-cell.flat::before { content: '合数'; color: var(--dim); }
+    .dyad-cell.torn::before { content: '质数'; color: var(--accent); }
+    .article { padding: 3rem 1.2rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-tag">随想 · AI · 人生 · 记录</p>
+    <h1 class="hero-title">把自己的人生，<br>活成一个<span class="highlight">质数</span></h1>
+    <p class="hero-subtitle">如果把所有人都放到一条数轴上，那些留下名字的人，就像数轴上的质数。你不会比 AI 更聪明，但你可以把这一生，过成别人无法替代的样子。</p>
+    <div class="hero-divider"></div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ARTICLE -->
+<main class="article">
+
+  <!-- 01 -->
+  <div class="section">
+    <div class="section-number">01</div>
+    <div class="section-title">从唐宋诗人说起</div>
+
+    <p>最近我看了一个视频，讲的是唐宋的诗人。</p>
+
+    <p>看完之后，我脑子里冒出来一个想法：如果把人都当成数轴上的数，每个人占一个位置，那么那些在历史上留下名字的人，是什么数？</p>
+
+    <p>我觉得，他们是<strong>质数</strong>。</p>
+
+    <p>质数的定义很简单：一个大于 1 的整数，除了 1 和它自己，不能被任何别的数整除。其他的数叫合数，合数都可以拆开，写成几个质数相乘。</p>
+
+    <div class="numline">
+      <div class="cells"><span>1</span><span class="p">2</span><span class="p">3</span><span>4</span><span class="p">5</span><span>6</span><span class="p">7</span><span>8</span><span>9</span><span>10</span><span class="p">11</span><span>12</span><span class="p">13</span><span>14</span><span>15</span><span>16</span><span class="p">17</span><span>18</span><span class="p">19</span><span>20</span><span>21</span><span>22</span><span class="p">23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span class="p">29</span><span>30</span><span class="p">31</span><span>32</span><span>33</span><span>34</span><span>35</span><span>36</span><span class="p">37</span><span>38</span><span>39</span><span>40</span><span class="p">41</span><span>42</span><span class="p">43</span><span>44</span><span>45</span><span>46</span><span class="p">47</span><span>48</span><span>49</span><span>50</span></div>
+      <p class="cap">1 到 50，红色的是质数。它们散落在数轴上，不成排，也不成列。</p>
+    </div>
+
+    <p>李白就是李白。你没有办法说，他等于某个诗人乘以另一个诗人。苏东坡也是一样。你可以模仿他的词，可以研究他读过谁、学过谁，但把这些东西全部乘在一起，得不到一个苏东坡。</p>
+
+    <div class="big-statement">
+      <p class="serif">质数不能被别人替代，<br>也<span class="gold">不是别人相乘的结果</span>。</p>
+    </div>
+
+  </div>
+
+  <!-- 02 -->
+  <div class="section">
+    <div class="section-number">02</div>
+    <div class="section-title">大多数时候，我们都在做合数</div>
+
+    <p>合数没有什么不好。12 是一个很有用的数，能被 2、3、4、6 整除，分东西特别方便。</p>
+
+    <p>社会也喜欢合数。一个人的简历，往往就是一道乘法题：学历 × 行业 × 职位 × 年限。拆得越清楚，越容易被理解、被定价、被安排到一个位置上。</p>
+
+    <p>但能被拆开，也就意味着能被重新拼出来。</p>
+
+    <p>过去，重新拼一个你，成本很高：要招人，要培训，要花好几年。所以做一个合数，是安全的。</p>
+
+    <p>而 AI 最擅长的，恰恰就是这件事。它学过人类写下来的海量文字，把已有的东西拆成因子，再按你的要求重新乘起来，几秒钟就能给你一个结果。</p>
+
+    <div class="dyad">
+      <div class="dyad-head"><div class="hcell flat">合数的人生</div><div class="hcell torn">质数的人生</div></div>
+      <div class="dyad-row">
+        <div class="dyad-cell flat">可以拆成几个标签，乘起来就是他。</div>
+        <div class="dyad-cell torn">标签都对，但乘起来不是他。</div>
+      </div>
+      <div class="dyad-row">
+        <div class="dyad-cell flat">问的是：我比别人强多少？</div>
+        <div class="dyad-cell torn">问的是：什么事情只有我经历过？</div>
+      </div>
+      <div class="dyad-row">
+        <div class="dyad-cell flat">换一个因子相同的人，结果差不多。</div>
+        <div class="dyad-cell torn">换一个人，这件事就不成立了。</div>
+      </div>
+    </div>
+
+    <p>所以在 AI 时代，真正要问自己的是：<em>把我身上那些和别人一样的因子全部除掉，还剩下什么？</em></p>
+
+  </div>
+
+  <!-- 03 -->
+  <div class="section">
+    <div class="section-number">03</div>
+    <div class="section-title">不和 AI 比大小</div>
+
+    <p>很多人面对 AI 的焦虑，是在数轴上比大小。它写得比我快，懂得比我多，算得比我准，那我还有什么用？</p>
+
+    <p>这个比赛，我觉得可以直接认输。<strong>你不会比 AI 更聪明。</strong>就算今天在某一件事上还比它强，明天也不一定。</p>
+
+    <p>但质数这件事，和大小没有关系。</p>
+
+    <p>7 是质数，100 不是。100 比 7 大得多，可 100 拆开就是 2 × 2 × 5 × 5，而 7 拆不开。</p>
+
+    <div class="big-statement">
+      <p class="serif">聪明，是在数轴上<span class="gold">走得多远</span>。<br>不可替代，是你<span class="gold">能不能被拆开</span>。</p>
+    </div>
+
+    <p>我之前在<a href="../ai-shen-pan-tian-ping/ai-shen-pan-tian-ping.html">《AI 是末日审判的天平吗？》</a>里写过，每个人都要做 outlier，做那个模型拟合不了的离群点。现在我觉得，质数这个比喻更准确一些。</p>
+
+    <p>离群点还是相对于别人来说的，要先有一个人群，你才能离开它。而质数不需要看别人，它只和 1、和它自己有关系。</p>
+
+  </div>
+
+  <!-- 04 -->
+  <div class="section">
+    <div class="section-number">04</div>
+    <div class="section-title">质数不是孤岛</div>
+
+    <p>写到这里，我自己也有一个疑问：人真的能不被别人影响吗？</p>
+
+    <p>当然不能。我们说的话、读的书、做事的方式，几乎都是从别人那里来的。李白也读前人的诗，苏东坡也有自己的老师和偶像。从这个角度看，谁不是合数呢？</p>
+
+    <p>我的理解是，<strong>影响你的东西，和你最后成为的东西，是两回事。</strong></p>
+
+    <p>同样的书，很多人读过；同样的时代，很多人活过。但在某一个具体的时刻，做了某一个具体的选择，承担了那个选择的后果，然后心里生出某一种感受，这个过程只发生过一次，也只发生在你身上。</p>
+
+    <p>素材是共享的，<em>活过的那个过程，没有办法共享。</em></p>
+
+    <p>而且质数并不是和别人没有关系。恰恰相反，所有的合数，都是由质数乘出来的。后来的人写月亮，绕不开李白；写中秋，绕不开苏东坡。他们没有被别人整除，却成了无数后来者身上的因子。</p>
+
+    <div class="big-statement">
+      <p class="serif">一个人真正留下来的，<br>是他成了<span class="gold">别人的因子</span>。</p>
+    </div>
+
+  </div>
+
+  <!-- 05 -->
+  <div class="section">
+    <div class="section-number">05</div>
+    <div class="section-title">爷爷的回忆录</div>
+
+    <p>说到这里，可能会有人觉得：李白、苏东坡，那是几百年才出几个的人，和我有什么关系？</p>
+
+    <p>我想到的是我爷爷。</p>
+
+    <p>我爷爷自己写下了他的回忆录。他不是历史书上的人物，但我觉得，那本回忆录非常非常有价值。</p>
+
+    <p>历史书会告诉我，那个年代发生了什么。但只有爷爷能告诉我，那个年代落在他一个人身上，是什么感觉。</p>
+
+    <p>这样的东西，AI 写不出来。你可以让它写一篇"那个年代的老人的回忆录"，它会写得很流畅，甚至很感人。但那是很多人的平均值，是一个合数。<strong>它没有活过那一天，爷爷活过。</strong></p>
+
+    <div class="quote-block">
+      <span class="quote-mark">"</span>
+      <p>质数不一定有名。数轴上有无穷多个质数，绝大多数从来没有被人写下来过，但它们一直是质数。</p>
+    </div>
+
+    <p>两千多年前，欧几里得就证明了质数有无穷多个。我很喜欢这个结论。它的意思是，这个位置不是留给少数天才的，数轴不管走多远，前面总还有新的质数。</p>
+
+    <p>名气，只是有没有被人发现。是不是质数，在被发现之前就已经定了。</p>
+
+  </div>
+
+  <!-- 06 -->
+  <div class="section">
+    <div class="section-number">06</div>
+    <div class="section-title">没有写下来的质数，没有人知道</div>
+
+    <p>但这里有一个很现实的问题。</p>
+
+    <p>《全唐诗》收了两千两百多位诗人、四万八千九百多首诗。张若虚在里面只留下两首，其中一首是《春江花月夜》。就因为这一首，一千多年之后，我们还知道有过这么一个人，在江边看着月亮，问过"江畔何人初见月，江月何年初照人"。</p>
+
+    <p>如果这一首也丢了呢？</p>
+
+    <p>他还是那个他，那个晚上的月亮也还是照过他。只是我们永远不会知道了。</p>
+
+    <p>所以活成质数是一半，<strong>记录下来，是另一半。</strong></p>
+
+    <div class="info-card">
+      <div class="info-card-title">我觉得值得记录的三样东西</div>
+      <div class="move">
+        <span class="n">01 — 想法</span>
+        <p class="t">当时我是怎么想的，包括后来证明想错了的。<b>结论很容易过时，思考的路径不会。</b></p>
+      </div>
+      <div class="move">
+        <span class="n">02 — 过程</span>
+        <p class="t">我做了什么选择，放弃了什么，付出了什么代价。<b>别人看到的是结果，只有你知道中间发生了什么。</b></p>
+      </div>
+      <div class="move">
+        <span class="n">03 — 真实的感受</span>
+        <p class="t">害怕就写害怕，得意就写得意，不用修饰成更体面的样子。<b>一修饰，就又变回了合数。</b></p>
+      </div>
+    </div>
+
+    <p>第三样最难。因为我们写东西的时候，总是忍不住往"应该有的感受"上靠。而"应该有的感受"，恰恰是所有人的平均值。</p>
+
+    <p>AI 在这里反而能帮上忙。我在<a href="../jing-shen-da-xian-hua/jing-shen-da-xian-hua.html">《人类精神世界的大显化》</a>里写过，AI 正在把表达的门槛降下来。爷爷那一代人，要一个字一个字地写；今天，我可以把一个念头说出来，让 AI 帮我整理成文章。</p>
+
+    <p>只是分工要清楚：<em>它可以帮我写，但不能替我活。</em></p>
+
+  </div>
+
+  <!-- 07 -->
+  <div class="section">
+    <div class="section-number">07</div>
+    <div class="section-title">忠实地记录这个时代</div>
+
+    <p>我们正好活在一个很特别的时间点上。</p>
+
+    <p>以后的人回头看，一定会好奇：AI 刚刚出现的那几年，普通人到底是怎么过的？他们第一次和机器认真聊天的时候，心里在想什么？他们害怕过吗？兴奋过吗？他们是怎么决定自己接下来要做什么的？</p>
+
+    <p>这些问题，以后的 AI 再聪明，也没有办法凭空回答。它只能去翻我们留下来的东西。</p>
+
+    <p>我们之于他们，就像爷爷之于我。</p>
+
+    <p>所以我给自己的功课很简单：<strong>认真地活，忠实地记。</strong>不用等到有了成就再写，也不用等到老了再写。感受是有保质期的，今天的感受，过几年再回忆，就已经被后来的自己改写过了。</p>
+
+    <div class="big-statement">
+      <p class="serif">AI 可以算出很大很大的质数，<br>但算不出<span class="gold">你这一个</span>。</p>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ENDING -->
+<section class="ending section">
+  <div class="ending-text">
+    数轴很长，每个人只占一个位置。<br>
+    不必是最大的那个数，<br>
+    也不必是最有名的那个数。<br><br>
+    忠实地<span class="em">记录</span>这个时代，<br>
+    真实地<span class="em">感受</span>这个时代。<br><br>
+    <span class="gold">然后，做自己人生的质数。</span>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>把自己的人生，活成一个质数 · 2027 · <a href="../index.html">返回索引</a></p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  window.addEventListener('scroll', () => {
+    const hero = document.querySelector('.hero-content');
+    const scroll = window.scrollY;
+    if (scroll < window.innerHeight) {
+      hero.style.transform = `translateY(${scroll * 0.3}px)`;
+      hero.style.opacity = 1 - (scroll / window.innerHeight) * 0.8;
+    }
+  });
+</script>
+
+</body>
+</html>
